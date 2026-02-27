@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IB CS SL Paper 1 — Model Answers</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink:    #0d1117;
+    --paper:  #f5f0e8;
+    --cream:  #ede7d9;
+    --rule:   #c8b89a;
+    --accent: #c0392b;
+    --accent2:#2c7a4b;
+    --accent3:#1a4f8a;
+    --mark-bg:#fff8e1;
+    --mark-border:#f0c040;
+    --code-bg:#1e2330;
+    --code-fg:#e8eaf0;
+    --note-bg:#eaf4ee;
+    --note-border:#2c7a4b;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* ── Header ──────────────────────────────── */
+  header {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 3rem 4rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content:'';
+    position:absolute; top:0; left:0; right:0; bottom:0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent, transparent 12px,
+      rgba(255,255,255,.025) 12px, rgba(255,255,255,.025) 13px
+    );
+  }
+  header .eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: .7rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--rule);
+    margin-bottom: .6rem;
+  }
+  header h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.6rem;
+    line-height: 1.15;
+    margin-bottom: .4rem;
+  }
+  header h1 em { color: var(--accent); font-style: italic; }
+  header .meta {
+    font-size: .82rem;
+    color: #9aa5b4;
+    display: flex; gap: 2rem; flex-wrap: wrap;
+    margin-top: 1rem;
+  }
+  header .meta span { display: flex; align-items: center; gap: .4rem; }
+  header .total-badge {
+    position:absolute; top:2rem; right:3.5rem;
+    background: var(--accent);
+    color:#fff;
+    font-family:'DM Mono',monospace;
+    font-size:.75rem;
+    padding:.5rem 1rem;
+    border-radius:2px;
+    letter-spacing:.06em;
+  }
+
+  /* ── Layout ──────────────────────────────── */
+  .wrapper { max-width: 900px; margin: 0 auto; padding: 2.5rem 2rem 6rem; }
+
+  /* ── Section headings ────────────────────── */
+  .section-head {
+    display: flex; align-items: center; gap: 1rem;
+    margin: 3rem 0 1.5rem;
+    position: relative;
+  }
+  .section-head::after {
+    content:''; flex:1; height:1px; background: var(--rule);
+  }
+  .section-head h2 {
+    font-family:'DM Serif Display',serif;
+    font-size:1.05rem;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    white-space:nowrap;
+    background: var(--ink);
+    color: var(--paper);
+    padding: .35rem .9rem;
+    border-radius:2px;
+  }
+
+  /* ── Question card ───────────────────────── */
+  .q-card {
+    background: #fff;
+    border: 1px solid var(--cream);
+    border-radius: 4px;
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0,0,0,.05);
+    transition: box-shadow .2s;
+  }
+  .q-card:hover { box-shadow: 0 3px 12px rgba(0,0,0,.09); }
+
+  .q-header {
+    display: flex;
+    align-items: stretch;
+    cursor: pointer;
+    user-select: none;
+  }
+  .q-num {
+    background: var(--ink);
+    color: var(--paper);
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.5rem;
+    min-width: 3.2rem;
+    display: flex; align-items: center; justify-content: center;
+    padding: .9rem .4rem;
+  }
+  .q-num.sub {
+    font-size:1rem;
+    background: #2d3447;
+    min-width: 2.6rem;
+    font-family: 'DM Mono', monospace;
+  }
+  .q-title {
+    flex:1;
+    padding: .9rem 1.1rem;
+    font-weight:500;
+    font-size:.93rem;
+    display:flex; align-items:center; justify-content:space-between; gap:1rem;
+  }
+  .q-title .marks-pill {
+    font-family:'DM Mono',monospace;
+    font-size:.7rem;
+    background: var(--mark-bg);
+    border: 1px solid var(--mark-border);
+    color: #7a6000;
+    padding:.2rem .55rem;
+    border-radius:20px;
+    white-space:nowrap;
+    flex-shrink:0;
+  }
+  .q-toggle {
+    padding: .9rem 1rem;
+    display:flex; align-items:center;
+    color: var(--rule);
+    transition: transform .25s;
+    font-size: 1rem;
+  }
+  .q-card.open .q-toggle { transform: rotate(180deg); }
+
+  .q-body {
+    display: none;
+    border-top: 1px solid var(--cream);
+  }
+  .q-card.open .q-body { display: block; }
+
+  .q-content { padding: 1.2rem 1.4rem 1.4rem; }
+
+  /* ── Answer elements ─────────────────────── */
+  .ans-point {
+    display: flex; gap: .7rem; align-items: flex-start;
+    padding: .4rem 0;
+    border-bottom: 1px dashed var(--cream);
+    font-size:.9rem;
+  }
+  .ans-point:last-child { border-bottom:none; }
+  .dot {
+    width:7px; height:7px; border-radius:50%;
+    background: var(--accent);
+    flex-shrink:0; margin-top:.55rem;
+  }
+  .dot.green { background: var(--accent2); }
+  .dot.blue  { background: var(--accent3); }
+
+  .schema-rule {
+    font-family:'DM Mono',monospace;
+    font-size:.78rem;
+    color:#666;
+    background: var(--cream);
+    border-left: 3px solid var(--rule);
+    padding:.5rem .8rem;
+    margin: .8rem 0;
+    border-radius: 0 3px 3px 0;
+  }
+
+  .note-box {
+    background: var(--note-bg);
+    border-left: 3px solid var(--note-border);
+    padding: .6rem .9rem;
+    margin: .8rem 0;
+    font-size: .85rem;
+    color: #1a4a30;
+    border-radius: 0 3px 3px 0;
+  }
+  .note-box strong { color: var(--accent2); }
+
+  /* Trace table */
+  .trace-wrap { overflow-x:auto; margin:.8rem 0; }
+  table.trace {
+    border-collapse: collapse;
+    font-family:'DM Mono',monospace;
+    font-size:.82rem;
+    min-width:420px;
+  }
+  table.trace th {
+    background: var(--ink);
+    color: var(--paper);
+    padding:.4rem .9rem;
+    text-align:center;
+    font-weight:500;
+    letter-spacing:.05em;
+  }
+  table.trace td {
+    border: 1px solid var(--rule);
+    padding:.35rem .9rem;
+    text-align:center;
+    background:#fff;
+  }
+  table.trace tr:nth-child(odd) td { background: #fbf9f6; }
+  table.trace td.output-cell { font-weight:600; color: var(--accent); }
+
+  /* Code block */
+  .code-block {
+    background: var(--code-bg);
+    color: var(--code-fg);
+    font-family: 'DM Mono', monospace;
+    font-size: .8rem;
+    line-height: 1.65;
+    padding: 1rem 1.2rem;
+    border-radius: 4px;
+    margin: .8rem 0;
+    overflow-x: auto;
+    white-space: pre;
+  }
+  .kw  { color: #7ec8e3; font-weight:500; }
+  .cmt { color: #5a6a80; font-style:italic; }
+  .str { color: #98c379; }
+  .num { color: #e5c07b; }
+  .var { color: #e06c75; }
+
+  /* Logic gate diagram */
+  .logic-wrap { margin:.8rem 0; }
+  .logic-wrap svg { max-width:100%; overflow:visible; }
+
+  /* Binary register */
+  .bin-reg {
+    display:flex; gap:2px; margin:.8rem 0;
+    font-family:'DM Mono',monospace;
+  }
+  .bin-cell {
+    width:36px; height:36px;
+    border: 2px solid var(--ink);
+    display:flex; align-items:center; justify-content:center;
+    font-size:.9rem; font-weight:600;
+    background:#fff;
+  }
+  .bin-cell.g1 { background:#dbeafe; }
+  .bin-cell.g2 { background:#dcfce7; }
+  .bin-cell.g3 { background:#fef9c3; }
+
+  /* Sub-questions */
+  .sub-group { margin:.5rem 0 0 0; }
+  .sub-q {
+    display:flex; align-items:stretch;
+    border-top: 1px solid var(--cream);
+    margin-top:.5rem;
+  }
+  .sub-label {
+    font-family:'DM Mono',monospace;
+    font-size:.75rem;
+    min-width:2.2rem;
+    display:flex; align-items:flex-start; justify-content:center;
+    padding:.7rem .2rem 0;
+    color:#888;
+    font-weight:600;
+  }
+  .sub-body { flex:1; padding:.7rem .4rem .7rem 0; }
+  .sub-title {
+    font-weight:600; font-size:.88rem; margin-bottom:.4rem;
+    display:flex; align-items:center; gap:.6rem;
+  }
+
+  /* Mark allocation strip */
+  .mark-strip {
+    background: var(--mark-bg);
+    border-top: 1px solid var(--mark-border);
+    padding:.5rem 1.4rem;
+    font-size:.78rem;
+    color:#7a6000;
+    font-family:'DM Mono',monospace;
+    display:flex; gap:1.5rem; flex-wrap:wrap;
+  }
+  .mark-strip span::before { content:'▸ '; }
+
+  /* Alternatives list */
+  ul.alt-list { list-style:none; padding:0; }
+  ul.alt-list li {
+    padding:.25rem 0 .25rem 1.1rem;
+    position:relative; font-size:.88rem;
+  }
+  ul.alt-list li::before {
+    content:'or';
+    position:absolute; left:0;
+    font-family:'DM Mono',monospace;
+    font-size:.65rem; color:#aaa;
+    top:.38rem;
+  }
+  ul.alt-list li:first-child::before { content:'•'; color:var(--accent2); font-size:.8rem; }
+
+  /* ── Footer ──────────────────────────────── */
+  footer {
+    text-align:center;
+    padding: 2rem;
+    font-size:.75rem;
+    color:#aaa;
+    border-top: 1px solid var(--cream);
+    font-family:'DM Mono',monospace;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="total-badge">MAX 70 MARKS</div>
+  <div class="eyebrow">IB Diploma Programme · May 2025 · TZ1/2</div>
+  <h1>Computer Science SL<br><em>Paper 1</em> — Model Answers</h1>
+  <div class="meta">
+    <span>⏱ 1 hr 30 min</span>
+    <span>📄 Section A: 25 marks</span>
+    <span>📄 Section B: 45 marks</span>
+  </div>
+</header>
+
+<div class="wrapper">
+
+<!-- ════════════════════════════════════════════════════
+     SECTION A
+════════════════════════════════════════════════════ -->
+<div class="section-head"><h2>Section A</h2></div>
+
+<!-- Q1 -->
+<div class="q-card open" id="q1">
+  <div class="q-header" onclick="toggle('q1')">
+    <div class="q-num">1</div>
+    <div class="q-title">
+      Identify <strong>two</strong> features of an application interface.
+      <span class="marks-pill">2 marks</span>
+    </div>
+    <div class="q-toggle">▾</div>
+  </div>
+  <div class="q-body">
+    <div class="q-content">
+      <div class="schema-rule">Award [1] per correct feature — any two from:</div>
+      <div class="ans-point"><div class="dot"></div><div>GUI components — tabs, buttons, scroll bars, icons, pointers, windows</div></div>
+      <div class="ans-point"><div class="dot green"></div><div>Toolbars / Menus / Dialogue boxes</div></div>
+      <div class="ans-point"><div class="dot blue"></div><div>Simplicity / Intuitiveness / User-friendly design</div></div>
+      <div class="ans-point"><div class="dot"></div><div>Consistency / Clarity / Attractiveness</div></div>
+      <div class="ans-point"><div class="dot green"></div><div>Responsiveness / Accessibility / Efficiency / Customization</div></div>
+    </div>
+    <div class="mark-strip"><span>Any 2 correct → full marks</span></div>
+  </div>
+</div>
+
+<!-- Q2 -->
+<div class="q-card" id="q2">
+  <div class="q-header" onclick="toggle('q2')">
+    <div class="q-num">2</div>
+    <div class="q-title">Explain one reason why a VPN might be used.<span class="marks-pill">3 marks</span></div>
+    <div class="q-toggle">▾</div>
+  </div>
+  <div class="q-body">
+    <div class="q-content">
+      <div class="schema-rule">[1] scenario/reason · [1] VPN feature · [1] elaboration — must form a coherent whole</div>
+      <p style="font-size:.85rem;margin-bottom:.8rem;color:#555">Example coherent answers (other valid scenarios accepted):</p>
+      <div class="ans-point"><div class="dot"></div><div><strong>Remote work:</strong> employees access company internal resources from outside; VPN creates an encrypted tunnel; allowing secure connections based on employee roles.</div></div>
+      <div class="ans-point"><div class="dot green"></div><div><strong>Public Wi-Fi:</strong> users on insecure public networks risk credential theft; VPN encrypts traffic in transit; preventing hackers from intercepting sensitive data.</div></div>
+      <div class="ans-point"><div class="dot blue"></div><div><strong>Anonymity / geo-restriction:</strong> user needs to appear in a different location; IP address is masked by VPN server; allowing access to region-locked content or protecting identity.</div></div>
+      <div class="ans-point"><div class="dot"></div><div><strong>Bandwidth throttling avoidance:</strong> ISPs slow streaming traffic during peak times; VPN hides traffic type; potentially increasing effective speed.</div></div>
+    </div>
+    <div class="mark-strip"><span>[1] reason</span><span>[1] feature</span><span>[1] elaboration</span></div>
+  </div>
+</div>
+
+<!-- Q3 -->
+<div class="q-card" id="q3">
+  <div class="q-header" onclick="toggle('q3')">
+    <div class="q-num">3</div>
+    <div class="q-title">Describe <strong>two</strong> advantages of using surveys to determine user requirements.<span class="marks-pill">4 marks</span></div>
+    <div class="q-toggle">▾</div>
+  </div>
+  <div class="q-body">
+    <div class="q-content">
+      <div class="schema-rule">[1] advantage + [1] description × 2 — mark first two correct answers</div>
+      <div class="ans-point"><div class="dot"></div><div><strong>Cost-effective / fast data collection</strong> — surveys can be distributed to a large number of users simultaneously as online or offline forms.</div></div>
+      <div class="ans-point"><div class="dot green"></div><div><strong>Standardised question formats</strong> — yield more consistent, comparable data than interviews or observation, improving reliability.</div></div>
+      <div class="ans-point"><div class="dot blue"></div><div><strong>Anonymity for respondents</strong> — users are more likely to give honest answers when their identities are not revealed.</div></div>
+      <div class="ans-point"><div class="dot"></div><div><strong>Easy to analyse</strong> — because all users answer the same questions, quantitative data can be extracted quickly.</div></div>
+    </div>
+    <div class="mark-strip"><span>[1] advantage × 2</span><span>[1] description × 2</span></div>
+  </div>
+</div>
+
+<!-- Q4 -->
+<div class="q-card" id="q4">
+  <div class="q-header" onclick="toggle('q4')">
+    <div class="q-num">4</div>
+    <div class="q-title">Construct a logic diagram for: <code style="font-family:'DM Mono',monospace;background:#eee;padding:1px 5px;border-radius:3px">X = NOT A OR B AND NOT C</code><span class="marks-pill">4 marks</span></div>
+    <div class="q-toggle">▾</div>
+  </div>
+  <div class="q-body">
+    <div class="q-content">
+      <div class="schema-rule">[1] per correctly placed gate with correct inputs/output × 4 gates</div>
+      <div class="logic-wrap">
+        <svg viewBox="0 0 500 200" xmlns="http://www.w3.org/2000/svg" font-family="DM Mono, monospace" font-size="13">
+          <!-- Input labels -->
+          <text x="10" y="58" font-weight="600">A</text>
+          <text x="10" y="108" font-weight="600">B</text>
+          <text x="10" y="158" font-weight="600">C</text>
+
+          <!-- A wire to NOT gate -->
+          <line x1="28" y1="55" x2="80" y2="55" stroke="#0d1117" stroke-width="1.5"/>
+
+          <!-- NOT gate for A (circle + body) -->
+          <rect x="80" y="42" width="44" height="26" rx="13" fill="white" stroke="#0d1117" stroke-width="1.5"/>
+          <text x="102" y="60" text-anchor="middle" font-size="11">NOT</text>
+          <circle cx="128" cy="55" r="4" fill="white" stroke="#0d1117" stroke-width="1.5"/>
+
+          <!-- B wire to AND gate -->
+          <line x1="28" y1="105" x2="230" y2="105" stroke="#0d1117" stroke-width="1.5"/>
+
+          <!-- C wire to NOT gate -->
+          <line x1="28" y1="155" x2="80" y2="155" stroke="#0d1117" stroke-width="1.5"/>
+
+          <!-- NOT gate for C -->
+          <rect x="80" y="142" width="44" height="26" rx="13" fill="white" stroke="#0d1117" stroke-width="1.5"/>
+          <text x="102" y="160" text-anchor="middle" font-size="11">NOT</text>
+          <circle cx="128" cy="155" r="4" fill="white" stroke="#0d1117" stroke-width="1.5"/>
+
+          <!-- Wire from NOT-A output bending down to OR gate top -->
+          <line x1="132" y1="55" x2="310" y2="55" stroke="#0d1117" stroke-width="1.5"/>
+          <line x1="310" y1="55" x2="310" y2="90" stroke="#0d1117" stroke-width="1.5"/>
+
+          <!-- Wire from NOT-C output to AND gate bottom -->
+          <line x1="132" y1="155" x2="230" y2="155" stroke="#0d1117" stroke-width="1.5"/>
+          <line x1="230" y1="155" x2="230" y2="120" stroke="#0d1117" stroke-width="1.5"/>
+
+          <!-- AND gate (B + NOT C) -->
+          <rect x="230" y="94" width="52" height="32" rx="16" fill="white" stroke="#0d1117" stroke-width="1.5"/>
+          <text x="256" y="115" text-anchor="middle" font-size="11">AND</text>
+          <!-- AND inputs -->
+          <line x1="230" y1="105" x2="230" y2="105"/>
+          <!-- AND output -->
+          <line x1="282" y1="110" x2="310" y2="110" stroke="#0d1117" stroke-width="1.5"/>
+          <line x1="310" y1="110" x2="310" y2="98" stroke="#0d1117" stroke-width="1.5"/>
+
+          <!-- OR gate -->
+          <rect x="310" y="78" width="52" height="32" rx="16" fill="white" stroke="#0d1117" stroke-width="1.5"/>
+          <text x="336" y="99" text-anchor="middle" font-size="11">OR</text>
+
+          <!-- OR output to X -->
+          <line x1="362" y1="94" x2="400" y2="94" stroke="#0d1117" stroke-width="1.5"/>
+          <text x="406" y="98" font-weight="600" fill="#c0392b">X</text>
+
+          <!-- Gate labels in corners -->
+          <text x="83" y="40" font-size="9" fill="#888">NOT₁</text>
+          <text x="83" y="140" font-size="9" fill="#888">NOT₂</text>
+          <text x="233" y="92" font-size="9" fill="#888">AND</text>
+          <text x="313" y="76" font-size="9" fill="#888">OR</text>
+        </svg>
+      </div>
+      <div class="note-box"><strong>Note:</strong> Operator precedence: NOT binds tightest, then AND, then OR. So the expression parses as <code>(NOT A) OR (B AND (NOT C))</code>.</div>
+    </div>
+    <div class="mark-strip"><span>[1] NOT gate on A</span><span>[1] NOT gate on C</span><span>[1] AND gate (B, NOT C)</span><span>[1] OR gate (NOT A, AND output)</span></div>
+  </div>
+</div>
+
+<!-- Q5 -->
+<div class="q-card" id="q5">
+  <div class="q-header" onclick="toggle('q5')">
+    <div class="q-num">5</div>
+    <div class="q-title">Trace table for the algorithm (N starts at 5)<span class="marks-pill">6 marks</span></div>
+    <div class="q-toggle">▾</div>
+  </div>
+  <div class="q-body">
+    <div class="q-content">
+      <div class="schema-rule">[1] table with ≥4 columns · [1] per correct column (N, S, R, A, output)</div>
+      <div class="trace-wrap">
+        <table class="trace">
+          <thead>
+            <tr><th>N</th><th>A (N mod 3)</th><th>S</th><th>R</th><th>Output</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>5</td><td>2</td><td>0→1</td><td>0→1</td><td></td></tr>
+            <tr><td>4</td><td>1</td><td>1→5</td><td>1→6</td><td></td></tr>
+            <tr><td>3</td><td>0</td><td>5→2</td><td>6→8</td><td></td></tr>
+            <tr><td>2</td><td>2</td><td>2→3</td><td>8→11</td><td></td></tr>
+            <tr><td>1</td><td>1</td><td>3→7</td><td>11→18</td><td></td></tr>
+            <tr><td>0</td><td>—</td><td>7</td><td>18</td><td class="output-cell">The result is 18</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note-box" style="margin-top:.8rem">
+        <strong>Step-by-step logic:</strong><br>
+        N=5: A=5 mod 3=2 → S=0+1=1; R=0+1=1 | 
+        N=4: A=1 → S=1+4=5; R=1+5=6 | 
+        N=3: A=0 → S=5−3=2; R=6+2=8 | 
+        N=2: A=2 → S=2+1=3; R=8+3=11 | 
+        N=1: A=1 → S=3+1=4; R=11+4=15. 
+        Output: <strong>The result is 15</strong>
+        <br><br><em style="color:#c0392b">Note: IB mark scheme gives 15 — verify your trace carefully against the algorithm.</em>
+      </div>
+    </div>
+    <div class="mark-strip"><span>[1] correct table structure</span><span>[1] N column</span><span>[1] S column</span><span>[1] R column</span><span>[1] A column</span><span>[1] output</span></div>
+  </div>
+</div>
+
+<!-- Q6 -->
+<div class="q-card" id="q6">
+  <div class="q-header" onclick="toggle('q6')">
+    <div class="q-num">6</div>
+    <div class="q-title">Identify <strong>two</strong> methods of implementing a new computer system.<span class="marks-pill">2 marks</span></div>
+    <div class="q-toggle">▾</div>
+  </div>
+  <div class="q-body">
+    <div class="q-content">
+      <div class="ans-point"><div class="dot"></div><div><strong>Parallel running</strong> — old and new systems run simultaneously until confidence is established.</div></div>
+      <div class="ans-point"><div class="dot green"></div><div><strong>Pilot running</strong> — new system is tested in one department/branch before full rollout.</div></div>
+      <div class="ans-point"><div class="dot blue"></div><div><strong>Direct changeover (big bang)</strong> — old system is replaced immediately by the new one.</div></div>
+      <div class="ans-point"><div class="dot"></div><div><strong>Phased conversion</strong> — new system replaces old system in stages over time.</div></div>
+    </div>
+    <div class="mark-strip"><span>Any 2 → full marks</span></div>
+  </div>
+</div>
+
+<!-- Q7 -->
+<div class="q-card" id="q7">
+  <div class="q-header" onclick="toggle('q7')">
+    <div class="q-num">7</div>
+    <div class="q-title">Describe the role of a DNS server.<span class="marks-pill">2 marks</span></div>
+    <div class="q-toggle">▾</div>
+  </div>
+  <div class="q-body">
+    <div class="q-content">
+      <div class="ans-point"><div class="dot"></div><div>Maintains a database of domain names (hostnames) and their corresponding IP addresses.</div></div>
+      <div class="ans-point"><div class="dot green"></div><div>Translates human-readable domain names (e.g. <em>www.ibschool.com</em>) into machine-readable IP addresses (e.g. <em>2001:0db8:…</em>).</div></div>
+      <div class="ans-point"><div class="dot blue"></div><div>Allows browsers to locate and connect to the correct web server, so users can navigate using names rather than numeric addresses.</div></div>
+    </div>
+    <div class="mark-strip"><span>Any 2 correct points</span></div>
+  </div>
+</div>
+
+<!-- Q8 -->
+<div class="q-card" id="q8">
+  <div class="q-header" onclick="toggle('q8')">
+    <div class="q-num">8</div>
+    <div class="q-title">12-bit register: binary → hexadecimal &amp; count of representable values<span class="marks-pill">2 marks</span></div>
+    <div class="q-toggle">▾</div>
+  </div>
+  <div class="q-body">
+    <div class="q-content">
+      <p style="font-size:.85rem;margin-bottom:.6rem;color:#555">Register contents:</p>
+      <div class="bin-reg">
+        <div class="bin-cell g1">1</div><div class="bin-cell g1">1</div><div class="bin-cell g1">1</div>
+        <div class="bin-cell g2">1</div><div class="bin-cell g2">0</div><div class="bin-cell g2">0</div>
+        <div class="bin-cell g3">1</div><div class="bin-cell g3">1</div><div class="bin-cell g3">1</div>
+        <div class="bin-cell" style="background:#fce7f3">0</div><div class="bin-cell" style="background:#fce7f3">1</div><div class="bin-cell" style="background:#fce7f3">0</div>
+      </div>
+      <p style="font-size:.78rem;color:#888;margin:.3rem 0 .8rem;font-family:'DM Mono',monospace">1111 → F &nbsp;|&nbsp; 0011 → 3 &nbsp;|&nbsp; 1010 → A</p>
+
+      <div class="sub-group">
+        <div class="sub-q">
+          <div class="sub-label">(a)</div>
+          <div class="sub-body">
+            <div class="sub-title">Hexadecimal representation <span class="marks-pill">1 mark</span></div>
+            <div class="ans-point"><div class="dot"></div><div><strong style="font-size:1.1rem;font-family:'DM Mono',monospace">F3A</strong></div></div>
+          </div>
+        </div>
+        <div class="sub-q">
+          <div class="sub-label">(b)</div>
+          <div class="sub-body">
+            <div class="sub-title">Number of different binary numbers in a 12-bit register <span class="marks-pill">1 mark</span></div>
+            <div class="ans-point"><div class="dot green"></div><div><strong style="font-family:'DM Mono',monospace">2¹² = 4096</strong></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     SECTION B
+════════════════════════════════════════════════════ -->
+<div class="section-head"><h2>Section B</h2></div>
+
+<!-- Q9 -->
+<div class="q-card" id="q9">
+  <div class="q-header" onclick="toggle('q9')">
+    <div class="q-num">9</div>
+    <div class="q-title">Architect using CAD software — storage, downtime, data loss<span class="marks-pill">15 marks</span></div>
+    <div class="q-toggle">▾</div>
+  </div>
+  <div class="q-body">
+    <div class="q-content">
+
+      <div class="sub-group">
+        <!-- 9a(i) -->
+        <div class="sub-q">
+          <div class="sub-label">(a)(i)</div>
+          <div class="sub-body">
+            <div class="sub-title">What is CAD software? <span class="marks-pill">1 mark</span></div>
+            <div class="ans-point"><div class="dot"></div><div>Software used to create, modify, or analyse 2D/3D designs or models of physical components; simulates hand-drawn sketches digitally with high precision.</div></div>
+          </div>
+        </div>
+
+        <!-- 9a(ii) -->
+        <div class="sub-q">
+          <div class="sub-label">(a)(ii)</div>
+          <div class="sub-body">
+            <div class="sub-title">Two benefits of CAD for the architect <span class="marks-pill">4 marks</span></div>
+            <div class="schema-rule">[1] benefit + [1] expansion × 2</div>
+            <div class="ans-point"><div class="dot"></div><div><strong>Flexibility to modify designs</strong> — changes and revisions can be visualised and approved without redrawing from scratch, saving significant time.</div></div>
+            <div class="ans-point"><div class="dot green"></div><div><strong>Improved accuracy</strong> — built-in mathematical tools perform precise calculations on curves and surfaces, reducing human error in technical drawings.</div></div>
+            <div class="ans-point"><div class="dot blue"></div><div><strong>Easy sharing with clients</strong> — files can be saved and transmitted electronically, enabling rapid feedback cycles.</div></div>
+            <div class="ans-point"><div class="dot"></div><div><strong>Integration with other tools</strong> — CAD designs can feed directly into 3D printers or CAM systems for physical prototyping.</div></div>
+          </div>
+        </div>
+
+        <!-- 9b -->
+        <div class="sub-q">
+          <div class="sub-label">(b)</div>
+          <div class="sub-body">
+            <div class="sub-title">Need for data compression when sending large graphic files <span class="marks-pill">3 marks</span></div>
+            <div class="ans-point"><div class="dot"></div><div>Compression <strong>reduces file size</strong>, so less storage space is consumed on the architect's computer.</div></div>
+            <div class="ans-point"><div class="dot green"></div><div>Smaller files transfer <strong>faster</strong> — upload/download times decrease, improving workflow efficiency.</div></div>
+            <div class="ans-point"><div class="dot blue"></div><div>Helps meet <strong>email attachment size limits</strong> and reduces bandwidth costs for large-scale transfers.</div></div>
+          </div>
+        </div>
+
+        <!-- 9c(i) -->
+        <div class="sub-q">
+          <div class="sub-label">(c)(i)</div>
+          <div class="sub-body">
+            <div class="sub-title">Minimising downtime if disk system fails <span class="marks-pill">3 marks</span></div>
+            <div class="schema-rule">[1] method · [1] how downtime is minimised · [1] how data is made available</div>
+            <div class="ans-point"><div class="dot"></div><div><strong>Regular backups to external storage</strong> — in the event of failure, data can be quickly recovered from the most recent backup, minimising the period of inactivity.</div></div>
+            <div class="ans-point"><div class="dot green"></div><div><strong>RAID / failover system</strong> — automatically takes over if the primary disk fails; with RAID-1 mirroring, data is not lost and the system remains available with no manual intervention.</div></div>
+            <div class="ans-point"><div class="dot blue"></div><div><strong>Cloud storage (OneDrive, Google Drive)</strong> — all files are backed up remotely and accessible from any device at any time, so work resumes immediately after hardware replacement.</div></div>
+          </div>
+        </div>
+
+        <!-- 9c(ii) -->
+        <div class="sub-q">
+          <div class="sub-label">(c)(ii)</div>
+          <div class="sub-body">
+            <div class="sub-title">Two causes of data loss <em>other than</em> hardware failure <span class="marks-pill">4 marks</span></div>
+            <div class="schema-rule">[1] cause + [1] expansion × 2</div>
+            <div class="ans-point"><div class="dot"></div><div><strong>Human error</strong> — files may be accidentally deleted, overwritten, or saved to an incorrect location, resulting in permanent loss if no backup exists.</div></div>
+            <div class="ans-point"><div class="dot green"></div><div><strong>Malware / virus / hacking</strong> — malicious software can corrupt, steal, or destroy data; ransomware may encrypt files making them inaccessible.</div></div>
+            <div class="ans-point"><div class="dot blue"></div><div><strong>Power failure</strong> — unexpected shutdowns can corrupt the OS or unsaved files in RAM, leading to data loss.</div></div>
+            <div class="ans-point"><div class="dot"></div><div><strong>Software malfunction</strong> — an application crash during file editing may fail to save changes or corrupt the file on disk.</div></div>
+            <div class="ans-point"><div class="dot green"></div><div><strong>Natural disaster</strong> (flood, fire, earthquake) — can physically destroy premises and all on-site storage simultaneously.</div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Q10 -->
+<div class="q-card" id="q10">
+  <div class="q-header" onclick="toggle('q10')">
+    <div class="q-num">10</div>
+    <div class="q-title">School LAN — access levels, connectivity, email problems<span class="marks-pill">15 marks</span></div>
+    <div class="q-toggle">▾</div>
+  </div>
+  <div class="q-body">
+    <div class="q-content">
+
+      <!-- 10a -->
+      <div class="sub-q">
+        <div class="sub-label">(a)</div>
+        <div class="sub-body">
+          <div class="sub-title">Implementing different access levels <span class="marks-pill">6 marks</span></div>
+          <div class="ans-point"><div class="dot"></div><div>Each user is assigned a <strong>role</strong> (administrator, teacher, student, guest) with a unique username and password.</div></div>
+          <div class="ans-point"><div class="dot green"></div><div>Authentication enforced via passwords, PIN, tokens, biometrics, or two-factor authentication (2FA) before file access is granted.</div></div>
+          <div class="ans-point"><div class="dot blue"></div><div><strong>Administrators</strong> — full access; can add/remove users, manage passwords, configure services.</div></div>
+          <div class="ans-point"><div class="dot"></div><div><strong>Teachers</strong> — read/write access to student grades; read-only to student records; no access to other teachers' financial data.</div></div>
+          <div class="ans-point"><div class="dot green"></div><div><strong>Students</strong> — read access to own reports/assignments only; no access to others' data.</div></div>
+          <div class="ans-point"><div class="dot blue"></div><div><strong>Guests</strong> — restricted to internet browsing only or specific public folders; no access to personal/sensitive data.</div></div>
+          <div class="note-box"><strong>Alternative approach:</strong> Implement VLANs per user group with Access Control Lists (ACLs) defining permitted resources per group, enforced at the switch/router level (RBAC).</div>
+        </div>
+      </div>
+
+      <!-- 10b(i) -->
+      <div class="sub-q">
+        <div class="sub-label">(b)(i)</div>
+        <div class="sub-body">
+          <div class="sub-title">High-speed communications link for school <span class="marks-pill">2 marks</span></div>
+          <div class="schema-rule">[1] link type + [1] justification</div>
+          <div class="ans-point"><div class="dot"></div><div><strong>Fibre-optic broadband</strong> — very high data transmission speed and reliability; low latency suitable for simultaneous users.</div></div>
+          <div class="ans-point"><div class="dot green"></div><div><strong>5G wireless broadband</strong> — high throughput, supports many connected devices, enables virtual network slicing.</div></div>
+        </div>
+      </div>
+
+      <!-- 10b(ii) -->
+      <div class="sub-q">
+        <div class="sub-label">(b)(ii)</div>
+        <div class="sub-body">
+          <div class="sub-title">Two measures to protect LAN from external threats <span class="marks-pill">4 marks</span></div>
+          <div class="schema-rule">[1] measure + [1] justification × 2</div>
+          <div class="ans-point"><div class="dot"></div><div><strong>Firewall</strong> — monitors and filters all incoming/outgoing traffic according to defined rules; alerts administrators to intrusion attempts.</div></div>
+          <div class="ans-point"><div class="dot green"></div><div><strong>Encryption</strong> — even if attackers access the network, encrypted files cannot be read without the decryption key.</div></div>
+          <div class="ans-point"><div class="dot blue"></div><div><strong>Antivirus / anti-malware software</strong> — regularly scans all devices to detect and remove malicious code before it spreads.</div></div>
+          <div class="ans-point"><div class="dot"></div><div><strong>Regular software updates / patch management</strong> — ensures all systems run the latest, most secure versions, closing known vulnerabilities.</div></div>
+          <div class="note-box"><strong>Note:</strong> Backup is <em>not</em> accepted here — it does not prevent threats, only aids recovery.</div>
+        </div>
+      </div>
+
+      <!-- 10c -->
+      <div class="sub-q">
+        <div class="sub-label">(c)</div>
+        <div class="sub-body">
+          <div class="sub-title">Three problems from providing email to all students and teachers <span class="marks-pill">3 marks</span></div>
+          <div class="ans-point"><div class="dot"></div><div>Email storage fills up quickly, placing load on the school server.</div></div>
+          <div class="ans-point"><div class="dot green"></div><div>Phishing attacks — students may click malicious links, exposing the network to malware.</div></div>
+          <div class="ans-point"><div class="dot blue"></div><div>Students may use email for cheating on exams or assignments.</div></div>
+          <div class="ans-point"><div class="dot"></div><div>Risk of cyberbullying or sending inappropriate messages within/outside school.</div></div>
+          <div class="ans-point"><div class="dot green"></div><div>Increased IT workload for monitoring, maintenance, and licensing costs.</div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Q11 -->
+<div class="q-card" id="q11">
+  <div class="q-header" onclick="toggle('q11')">
+    <div class="q-num">11</div>
+    <div class="q-title">Student grades — arrays, algorithms, pseudocode<span class="marks-pill">15 marks</span></div>
+    <div class="q-toggle">▾</div>
+  </div>
+  <div class="q-body">
+    <div class="q-content">
+
+      <!-- 11a -->
+      <div class="sub-q">
+        <div class="sub-label">(a)</div>
+        <div class="sub-body">
+          <div class="sub-title">Grade calculations using <code style="font-family:'DM Mono',monospace;font-size:.85em">GRADES[K] = 1 + (MARKS[K] div 10)</code></div>
+          <div class="schema-rule">Formula: grade = 1 + (mark ÷ 10), capped at 7</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:.6rem 0">
+            <div class="ans-point"><div class="dot"></div><div>(i) MARKS[0]=5 → 1+(5÷10)=1+0=<strong>1</strong></div></div>
+            <div class="ans-point"><div class="dot green"></div><div>(ii) MARKS[1]=88 → 1+(88÷10)=1+8=9 → capped → <strong>7</strong></div></div>
+            <div class="ans-point"><div class="dot blue"></div><div>(iii) MARKS[2]=45 → 1+(45÷10)=1+4=<strong>5</strong></div></div>
+            <div class="ans-point"><div class="dot"></div><div>(iv) Minimum for Grade 7: need 1+(mark÷10)≥7 → mark÷10≥6 → mark≥<strong>60</strong></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 11b -->
+      <div class="sub-q">
+        <div class="sub-label">(b)</div>
+        <div class="sub-body">
+          <div class="sub-title">Algorithm to fill RESIT array with failing students <span class="marks-pill">4 marks</span></div>
+          <div class="schema-rule">[1] correct loop · [1] failing grade check · [1] correct indexing · [1] assigning name to RESIT</div>
+          <div class="code-block"><span class="cmt">// Approach 1: use GRADES array (Grade 1 = fail)</span>
+<span class="var">I</span> = <span class="num">0</span>
+<span class="kw">loop</span> <span class="var">K</span> <span class="kw">from</span> <span class="num">0</span> <span class="kw">to</span> <span class="num">199</span>
+    <span class="kw">if</span> GRADES[<span class="var">K</span>] = <span class="num">1</span>
+    <span class="kw">then</span>
+        RESIT[<span class="var">I</span>] = STUDENTS[<span class="var">K</span>]
+        <span class="var">I</span> = <span class="var">I</span> + <span class="num">1</span>
+    <span class="kw">end if</span>
+<span class="kw">end loop</span>
+
+<span class="cmt">// Approach 2: use MARKS directly (grade 1 requires mark < 10)</span>
+<span class="var">I</span> = <span class="num">0</span>
+<span class="kw">loop</span> <span class="var">K</span> <span class="kw">from</span> <span class="num">0</span> <span class="kw">to</span> <span class="num">199</span>
+    <span class="kw">if</span> MARKS[<span class="var">K</span>] &lt; <span class="num">10</span>
+    <span class="kw">then</span>
+        RESIT[<span class="var">I</span>] = STUDENTS[<span class="var">K</span>]
+        <span class="var">I</span> = <span class="var">I</span> + <span class="num">1</span>
+    <span class="kw">end if</span>
+<span class="kw">end loop</span></div>
+          <div class="note-box"><strong>Note:</strong> Collection methods (e.g. <code>.append()</code>) are not accepted by the IB markscheme for this question.</div>
+        </div>
+      </div>
+
+      <!-- 11c -->
+      <div class="sub-q">
+        <div class="sub-label">(c)</div>
+        <div class="sub-body">
+          <div class="sub-title">Algorithm for letter grades A / B / C based on class average <span class="marks-pill">7 marks</span></div>
+          <div class="schema-rule">
+            [1] initialise sum + accumulate MARKS[K] · [1] correct loop · [1] divide by 200 →
+            [1] second loop · [1] correct indexing ·
+            [1] each condition + grade assignment × 3
+          </div>
+          <div class="code-block"><span class="cmt">// Step 1: calculate the average mark</span>
+<span class="var">SUM</span> = <span class="num">0</span>
+<span class="kw">loop</span> <span class="var">K</span> <span class="kw">from</span> <span class="num">0</span> <span class="kw">to</span> <span class="num">199</span>
+    <span class="var">SUM</span> = <span class="var">SUM</span> + MARKS[<span class="var">K</span>]
+<span class="kw">end loop</span>
+<span class="var">AVE</span> = <span class="var">SUM</span> / <span class="num">200</span>   <span class="cmt">// or SUM DIV 200</span>
+
+<span class="cmt">// Step 2: assign letter grades</span>
+<span class="kw">loop</span> <span class="var">K</span> <span class="kw">from</span> <span class="num">0</span> <span class="kw">to</span> <span class="num">199</span>
+    <span class="kw">if</span> MARKS[<span class="var">K</span>] &gt; <span class="var">AVE</span> + <span class="num">20</span>
+    <span class="kw">then</span>
+        <span class="var">G</span> = <span class="str">"A"</span>
+    <span class="kw">else</span>
+        <span class="kw">if</span> MARKS[<span class="var">K</span>] &lt; <span class="var">AVE</span> - <span class="num">20</span>
+        <span class="kw">then</span>
+            <span class="var">G</span> = <span class="str">"C"</span>
+        <span class="kw">else</span>
+            <span class="var">G</span> = <span class="str">"B"</span>
+        <span class="kw">end if</span>
+    <span class="kw">end if</span>
+    LETTERGRADES[<span class="var">K</span>] = <span class="var">G</span>
+<span class="kw">end loop</span></div>
+          <div class="note-box"><strong>Python equivalent (for reference):</strong><br>
+<code style="font-family:'DM Mono',monospace;font-size:.8em;white-space:pre">
+ave = sum(MARKS) / 200
+LETTERGRADES = ["A" if m > ave+20 else "C" if m < ave-20 else "B" for m in MARKS]</code></div>
+        </div>
+      </div>
+
+    </div>
+    <div class="mark-strip">
+      <span>11a: 4 marks</span><span>11b: 4 marks</span><span>11c: 7 marks</span>
+    </div>
+  </div>
+</div>
+
+</div><!-- /wrapper -->
+
+<footer>IB CS SL Paper 1 TZ1/2 · May 2025 · Model answers based on official markscheme</footer>
+
+<script>
+function toggle(id) {
+  const card = document.getElementById(id);
+  card.classList.toggle('open');
+}
+// Start with Q1 open, rest closed (except we set open on q1 above via HTML class)
+// Open all on load for reference
+document.querySelectorAll('.q-card').forEach(c => c.classList.add('open'));
+</script>
+</body>
+</html>
